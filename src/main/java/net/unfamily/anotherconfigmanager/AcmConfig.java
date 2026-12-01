@@ -26,10 +26,9 @@ public final class AcmConfig {
 
     public static final ModConfigSpec.BooleanValue REPLACE_MODS_BUTTON = BUILDER
             .comment(
-                    "When true, the Mods button opens the ACM mod browser instead of NeoForge Mod List,",
-                    "and MezzConfig GUI's global Browse Configs list (ConfigScreenListScreen) is redirected",
-                    "to ACM as well. Per-mod Config buttons still use MezzConfig GUI / Configured when present.",
-                    "/another_config_manager config always opens the ACM browser regardless of this flag.")
+                    "When true, the Mods button on the title screen and pause menu opens the ACM mod browser",
+                    "instead of NeoForge Mod List.",
+                    "/another_config_manager config always opens the browser regardless of this flag.")
             .define("replace_mods_button", false);
 
     public static final ModConfigSpec SPEC = BUILDER.build();
