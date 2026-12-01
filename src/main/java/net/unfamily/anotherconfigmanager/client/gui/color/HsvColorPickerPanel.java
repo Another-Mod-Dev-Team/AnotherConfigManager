@@ -3,6 +3,7 @@ package net.unfamily.anotherconfigmanager.client.gui.color;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
+import net.unfamily.anotherconfigmanager.client.gui.AcmEditBox;
 import net.minecraft.client.gui.Font;
 import net.minecraft.network.chat.TextColor;
 
@@ -325,7 +326,7 @@ public final class HsvColorPickerPanel {
 
     /** Creates a hex edit box wired for this panel (caller must add it to the screen). */
     public static EditBox createHexEditBox(Font font, int x, int y, int width, int initialRgb) {
-        EditBox box = new EditBox(font, x, y, width, 20, net.minecraft.network.chat.Component.literal("hex"));
+        EditBox box = new AcmEditBox(font, x, y, width, 20, net.minecraft.network.chat.Component.literal("hex"));
         box.setMaxLength(12);
         box.setValue(ColorMath.toHexString(initialRgb));
         return box;

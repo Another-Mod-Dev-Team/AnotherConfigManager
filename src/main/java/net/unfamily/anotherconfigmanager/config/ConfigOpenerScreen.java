@@ -3,6 +3,7 @@ package net.unfamily.anotherconfigmanager.config;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
+import net.unfamily.anotherconfigmanager.client.gui.AcmEditBox;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.components.Tooltip;
@@ -256,7 +257,7 @@ public class ConfigOpenerScreen extends Screen {
             addRenderableWidget(pathWidget);
 
             int searchWidth = Math.min(360, Math.max(200, width - 48));
-            searchBox = new EditBox(font, 0, 0, searchWidth, 20, Component.translatable("screen.another_config_manager.config.search"));
+            searchBox = new AcmEditBox(font, 0, 0, searchWidth, 20, Component.translatable("screen.another_config_manager.config.search"));
             searchBox.setHint(Component.translatable("screen.another_config_manager.config.search"));
             searchBox.setValue(searchQuery);
             searchBox.setResponder(value -> {
@@ -843,8 +844,8 @@ public class ConfigOpenerScreen extends Screen {
                         boolean on = current instanceof Boolean bool && bool;
                         int bx = toggleLeft();
                         int by = toggleTop();
-                        int bg = on ? 0xFF3A8F4A : 0xFF555555;
-                        int border = on ? 0xFF6FCF7F : 0xFF888888;
+                        int bg = on ? 0xFF3A8F4A : 0xFF8F3A3A;
+                        int border = on ? 0xFF6FCF7F : 0xFFCF6F6F;
                         graphics.fill(bx, by, bx + TOGGLE_WIDTH, by + TOGGLE_HEIGHT, bg);
                         graphics.fill(bx, by, bx + TOGGLE_WIDTH, by + 1, border);
                         graphics.fill(bx, by + TOGGLE_HEIGHT - 1, bx + TOGGLE_WIDTH, by + TOGGLE_HEIGHT, border);
@@ -1012,7 +1013,7 @@ public class ConfigOpenerScreen extends Screen {
             paramLabel = new StringWidget(Component.literal(node.displayName()), font);
             addRenderableWidget(paramLabel);
 
-            editBox = new EditBox(font, 0, 0, Math.min(320, Math.max(80, width - CONTENT_MARGIN * 2)), 20,
+            editBox = new AcmEditBox(font, 0, 0, Math.min(320, Math.max(80, width - CONTENT_MARGIN * 2)), 20,
                     Component.literal(node.displayName()));
             editBox.setMaxLength(1024);
             Object effective = session.getEffective(node.value());
