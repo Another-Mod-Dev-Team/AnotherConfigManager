@@ -79,6 +79,11 @@ public record CsvRule(
             return cellType.filter(t -> t.startsWith("color_")).isPresent();
         }
 
+        /** Explicit {@code type:bool} / {@code type:boolean} — never inferred from cell text. */
+        public boolean isBoolCell() {
+            return cellType.filter(t -> t.equals("bool") || t.equals("boolean")).isPresent();
+        }
+
         /** Format spec for {@link ColorCodec} from cell type attrs (defaults to hex/rgb). */
         public String colorFormatSpec() {
             String order = typeAttrs.getOrDefault("order", "rgb");

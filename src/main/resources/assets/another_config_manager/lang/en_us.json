@@ -117,5 +117,8 @@
   "screen.another_config_manager.config.csv.move_column_short": "Mv col",
   "screen.another_config_manager.config.csv.delete_column": "Delete column",
   "screen.another_config_manager.config.csv.delete_column_short": "Del col",
-  "screen.another_config_manager.config.csv.pick_color_short": "Color"
+  "screen.another_config_manager.config.csv.pick_color_short": "Color",
+  "screen.another_config_manager.config.csv.toggle_bool_short": "Toggle",
+  "screen.another_config_manager.config.csv.toggle_bool.tooltip": "Toggle the selected boolean cell between true and false.",
+  "screen.another_config_manager.config.csv.need_cell": "Select a cell first."
 }

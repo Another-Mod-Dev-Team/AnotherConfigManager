@@ -137,6 +137,11 @@ public class CsvTableScreen extends Screen {
                 this::pickColorForCell,
                 Component.translatable("screen.another_config_manager.config.csv.pick_color.tooltip"))
                 .activeWhen(this::isSelectedColorCell));
+        editRow.addChild(AcmButton.text(72,
+                Component.translatable("screen.another_config_manager.config.csv.toggle_bool_short"),
+                this::toggleBoolForCell,
+                Component.translatable("screen.another_config_manager.config.csv.toggle_bool.tooltip"))
+                .activeWhen(this::isSelectedBoolCell));
         editRow.visitWidgets(this::addRenderableWidget);
 
         status = new StringWidget(Component.empty(), font);
@@ -426,12 +431,47 @@ public class CsvTableScreen extends Screen {
         if (cellBox == null || selectedRow < 0 || selectedCol < 0 || selectedRow >= table.size()) {
             return;
         }
+        if (isSelectedBoolCell()) {
+            toggleBoolForCell();
+            return;
+        }
         List<String> row = table.get(selectedRow);
         while (row.size() <= selectedCol) {
             row.add("");
         }
         row.set(selectedCol, cellBox.getValue());
         rebuildList();
+    }
+
+    private void toggleBoolForCell() {
+        if (selectedRow < 0 || selectedCol < 0 || selectedRow >= table.size()) {
+            setStatusMessage(Component.translatable("screen.another_config_manager.config.csv.need_cell"));
+            return;
+        }
+        if (!isSelectedBoolCell()) {
+            return;
+        }
+        List<String> row = table.get(selectedRow);
+        while (row.size() <= selectedCol) {
+            row.add("");
+        }
+        String next = parseBoolCell(row.get(selectedCol)) ? "false" : "true";
+        row.set(selectedCol, next);
+        if (cellBox != null) {
+            cellBox.setValue(next);
+            cellBox.setEditable(false);
+        }
+        rebuildList();
+    }
+
+    private static boolean parseBoolCell(@Nullable String raw) {
+        if (raw == null || raw.isBlank()) {
+            return false;
+        }
+        return switch (raw.trim().toLowerCase(Locale.ROOT)) {
+            case "true", "1", "yes", "y", "on" -> true;
+            default -> false;
+        };
     }
 
     private void pickColorForCell() {
@@ -486,6 +526,14 @@ public class CsvTableScreen extends Screen {
         }
         CsvRule.ColumnSpec spec = findSpec(rule, selectedCol);
         return spec != null && spec.isColorCell();
+    }
+
+    private boolean isSelectedBoolCell() {
+        if (selectedCol < 0) {
+            return false;
+        }
+        CsvRule.ColumnSpec spec = findSpec(rule, selectedCol);
+        return spec != null && spec.isBoolCell();
     }
 
     private void swapColumns(int from, int to) {
@@ -1170,10 +1218,19 @@ public class CsvTableScreen extends Screen {
                 }
                 if (cellBox != null) {
                     String cell = selectedCol < cells.size() ? cells.get(selectedCol) : "";
+                    if (isSelectedBoolCell()) {
+                        cell = parseBoolCell(cell) ? "true" : "false";
+                        cellBox.setEditable(false);
+                    } else {
+                        cellBox.setEditable(true);
+                    }
                     cellBox.setValue(cell);
                 }
                 if (isSelectedColorCell()) {
                     minecraft.execute(CsvTableScreen.this::pickColorForCell);
+                } else if (isSelectedBoolCell()) {
+                    AcmUi.playClick();
+                    toggleBoolForCell();
                 } else {
                     setStatusMessage(Component.empty());
                 }
