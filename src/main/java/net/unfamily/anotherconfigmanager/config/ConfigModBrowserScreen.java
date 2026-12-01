@@ -4,6 +4,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
+import net.unfamily.anotherconfigmanager.client.gui.AcmEditBox;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
@@ -61,7 +62,7 @@ public class ConfigModBrowserScreen extends Screen {
         header.defaultCellSetting().alignHorizontallyCenter();
         header.addChild(new StringWidget(title, font));
 
-        searchBox = new EditBox(font, 0, 0, 200, SEARCH_H, Component.translatable("screen.another_config_manager.config.search"));
+        searchBox = new AcmEditBox(font, 0, 0, 200, SEARCH_H, Component.translatable("screen.another_config_manager.config.search"));
         searchBox.setHint(Component.translatable("screen.another_config_manager.config.search"));
         searchBox.setValue(searchQuery);
         searchBox.setResponder(value -> {
