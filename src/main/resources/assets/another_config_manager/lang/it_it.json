@@ -117,5 +117,8 @@
   "screen.another_config_manager.config.csv.move_column_short": "Sp. col",
   "screen.another_config_manager.config.csv.delete_column": "Elimina colonna",
   "screen.another_config_manager.config.csv.delete_column_short": "Elim col",
-  "screen.another_config_manager.config.csv.pick_color_short": "Colore"
+  "screen.another_config_manager.config.csv.pick_color_short": "Colore",
+  "screen.another_config_manager.config.csv.toggle_bool_short": "Inverti",
+  "screen.another_config_manager.config.csv.toggle_bool.tooltip": "Inverte la cella booleana selezionata tra true e false.",
+  "screen.another_config_manager.config.csv.need_cell": "Seleziona prima una cella."
 }

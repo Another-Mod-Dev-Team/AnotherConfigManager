@@ -16,10 +16,14 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Registers {@link IConfigScreenFactory} for claimed mods (always) and, when Configured
- * is absent, for other mods that have NeoForge configs and no factory yet.
+ * Registers {@link IConfigScreenFactory} for claimed mods (always) and, when Configured /
+ * MezzConfig GUI are absent, for other mods that have NeoForge configs and no factory yet.
  *
  * <p>Does not replace NeoForge {@link ConfigurationScreen} factories.
+ *
+ * <p>When MezzConfig GUI ({@code mezz_config_gui}) is loaded, non-claimed mods keep Mezz's
+ * per-mod factories. Global Mezz list bypass is handled separately by
+ * {@link MezzConfigGuiBrowserBypass} via {@code replace_mods_button}.
  *
  * <p>Runs at {@link FMLClientSetupEvent} HIGH so factories exist before Configured's
  * {@code FMLLoadComplete} sweep (Configured skips mods that already have a factory).
@@ -35,6 +39,7 @@ public final class ConfigScreenFactoryBootstrap {
             return;
         }
         registered = true;
+        MezzConfigGuiBrowserBypass.register();
         modEventBus.addListener(EventPriority.HIGH, ConfigScreenFactoryBootstrap::onClientSetup);
     }
 
@@ -44,6 +49,8 @@ public final class ConfigScreenFactoryBootstrap {
 
     private static void registerFactories() {
         boolean configuredLoaded = ModList.get().isLoaded("configured");
+        // MezzConfig GUI (not the mezz_config library) owns native NeoForge config screens.
+        boolean mezzGuiLoaded = ModList.get().isLoaded("mezz_config_gui");
         ModList.get().forEachModContainer((modId, container) -> {
             List<ModConfig> configs = ConfigDiscovery.configsFor(modId);
             if (configs.isEmpty()) {
@@ -54,7 +61,8 @@ public final class ConfigScreenFactoryBootstrap {
                 registerOurFactory(container);
                 return;
             }
-            if (configuredLoaded) {
+            // Leave Configured / MezzConfig GUI as the per-mod Config button UI.
+            if (configuredLoaded || mezzGuiLoaded) {
                 return;
             }
             if (existingFactory(container).isPresent()) {
@@ -63,8 +71,9 @@ public final class ConfigScreenFactoryBootstrap {
             registerOurFactory(container);
         });
         AnotherConfigManager.LOGGER.info(
-                "Config screen factories registered (configured present: {})",
-                configuredLoaded);
+                "Config screen factories registered (configured={}, mezz_config_gui={})",
+                configuredLoaded,
+                mezzGuiLoaded);
     }
 
     private static Optional<IConfigScreenFactory> existingFactory(ModContainer container) {
