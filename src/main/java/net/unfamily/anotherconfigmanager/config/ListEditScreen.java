@@ -3,6 +3,7 @@ package net.unfamily.anotherconfigmanager.config;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.EditBox;
+import net.unfamily.anotherconfigmanager.client.gui.AcmEditBox;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
@@ -102,7 +103,7 @@ public class ListEditScreen extends Screen {
         paramSubtitle = new StringWidget(Component.literal(node.displayName()), font);
         addRenderableWidget(paramSubtitle);
 
-        searchBox = new EditBox(font, 0, 0, 200, 20, Component.translatable("screen.another_config_manager.config.search"));
+        searchBox = new AcmEditBox(font, 0, 0, 200, 20, Component.translatable("screen.another_config_manager.config.search"));
         searchBox.setHint(Component.translatable("screen.another_config_manager.config.search"));
         searchBox.setValue(searchQuery);
         searchBox.setResponder(value -> {
@@ -114,7 +115,7 @@ public class ListEditScreen extends Screen {
         if (showEnableCsv) {
             sepLabel = new StringWidget(Component.translatable("screen.another_config_manager.config.csv.separator"), font);
             addRenderableWidget(sepLabel);
-            separatorBox = new EditBox(font, 0, 0, 48, 20, Component.translatable("screen.another_config_manager.config.csv.separator"));
+            separatorBox = new AcmEditBox(font, 0, 0, 48, 20, Component.translatable("screen.another_config_manager.config.csv.separator"));
             separatorBox.setMaxLength(CsvBindingLine.MAX_SEPARATOR_LENGTH);
             separatorBox.setValue(CsvBindingLine.DEFAULT_SEPARATOR);
             addRenderableWidget(separatorBox);
@@ -129,7 +130,7 @@ public class ListEditScreen extends Screen {
         rebuildRows();
 
         editRow = LinearLayout.horizontal().spacing(6);
-        valueBox = editRow.addChild(new EditBox(font, 0, 0, 220, 20, Component.translatable("screen.another_config_manager.config.list.value")));
+        valueBox = editRow.addChild(new AcmEditBox(font, 0, 0, 220, 20, Component.translatable("screen.another_config_manager.config.list.value")));
         valueBox.setMaxLength(1024);
         editRow.addChild(AcmButton.text(56,
                 Component.translatable("screen.another_config_manager.config.list.set"),

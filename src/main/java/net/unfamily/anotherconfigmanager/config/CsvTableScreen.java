@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.EditBox;
+import net.unfamily.anotherconfigmanager.client.gui.AcmEditBox;
 import net.unfamily.anotherconfigmanager.client.gui.AcmButton;
 import net.unfamily.anotherconfigmanager.client.gui.AcmUi;
 import net.minecraft.client.gui.components.ObjectSelectionList;
@@ -41,6 +42,9 @@ public class CsvTableScreen extends Screen {
     private static final int ROW_MAIN_H = 20;
     private static final int HDR_ICON = 12;
     private static final int HDR_ICON_STEP = HDR_ICON + 1;
+    /** Same footprint as boolean toggles in {@link ConfigOpenerScreen.SpecScreen}. */
+    private static final int BOOL_TOGGLE_W = 40;
+    private static final int BOOL_TOGGLE_H = 16;
 
     private final ConfigOpenerScreen.SpecScreen parent;
     private final ConfigEditSession session;
@@ -104,7 +108,7 @@ public class CsvTableScreen extends Screen {
         paramSubtitle = new StringWidget(Component.literal(node.displayName()), font);
         addRenderableWidget(paramSubtitle);
 
-        searchBox = new EditBox(font, 0, 0, 200, 20, Component.translatable("screen.another_config_manager.config.search"));
+        searchBox = new AcmEditBox(font, 0, 0, 200, 20, Component.translatable("screen.another_config_manager.config.search"));
         searchBox.setHint(Component.translatable("screen.another_config_manager.config.search"));
         searchBox.setValue(searchQuery);
         searchBox.setResponder(value -> {
@@ -122,7 +126,7 @@ public class CsvTableScreen extends Screen {
         rebuildList();
 
         editRow = LinearLayout.horizontal().spacing(4);
-        cellBox = editRow.addChild(new EditBox(font, 0, 0, 160, 20, Component.translatable("screen.another_config_manager.config.csv.cell")));
+        cellBox = editRow.addChild(new AcmEditBox(font, 0, 0, 160, 20, Component.translatable("screen.another_config_manager.config.csv.cell")));
         cellBox.setMaxLength(2048);
         editRow.addChild(AcmButton.text(72,
                 Component.translatable("screen.another_config_manager.config.csv.set_cell"),
@@ -206,12 +210,37 @@ public class CsvTableScreen extends Screen {
         for (int i = 0; i < headers.size(); i++) {
             int w = font.width(headers.get(i).label()) + COL_PAD;
             int col = headers.get(i).index();
-            for (List<String> row : table) {
-                String cell = col < row.size() ? row.get(col) : "";
-                w = Math.max(w, font.width(cell) + COL_PAD);
+            if (isBoolColumn(col)) {
+                w = Math.max(w, BOOL_TOGGLE_W + COL_PAD);
+            } else {
+                for (List<String> row : table) {
+                    String cell = col < row.size() ? row.get(col) : "";
+                    w = Math.max(w, font.width(cell) + COL_PAD);
+                }
             }
             columnWidths[i] = Math.min(COL_MAX, Math.max(COL_MIN, w));
         }
+    }
+
+    private boolean isBoolColumn(int col) {
+        CsvRule.ColumnSpec spec = findSpec(rule, col);
+        return spec != null && spec.isBoolCell();
+    }
+
+    private void drawBoolToggle(GuiGraphics graphics, int x, int y, boolean on) {
+        // Match SpecScreen boolean toggles (green On / red Off).
+        int bg = on ? 0xFF3A8F4A : 0xFF8F3A3A;
+        int border = on ? 0xFF6FCF7F : 0xFFCF6F6F;
+        graphics.fill(x, y, x + BOOL_TOGGLE_W, y + BOOL_TOGGLE_H, bg);
+        graphics.fill(x, y, x + BOOL_TOGGLE_W, y + 1, border);
+        graphics.fill(x, y + BOOL_TOGGLE_H - 1, x + BOOL_TOGGLE_W, y + BOOL_TOGGLE_H, border);
+        graphics.fill(x, y, x + 1, y + BOOL_TOGGLE_H, border);
+        graphics.fill(x + BOOL_TOGGLE_W - 1, y, x + BOOL_TOGGLE_W, y + BOOL_TOGGLE_H, border);
+        String label = Component.translatable(on
+                ? "screen.another_config_manager.config.on"
+                : "screen.another_config_manager.config.off").getString();
+        int tw = font.width(label);
+        graphics.drawString(font, label, x + (BOOL_TOGGLE_W - tw) / 2, y + 4, 0xFFFFFFFF);
     }
 
     private int contentWidth() {
@@ -1166,12 +1195,17 @@ public class CsvTableScreen extends Screen {
                             graphics.fill(fillL, rowTop, fillR, rowBottom, 0x55FFFFFF);
                         }
                     }
-                    String shown = cell;
-                    if (font.width(shown) > colW) {
-                        shown = font.plainSubstrByWidth(shown, Math.max(8, colW - font.width("…"))) + "…";
-                    }
                     if (x + colW > clipLeft && x < clipRight) {
-                        graphics.drawString(font, shown, x, mainY, selected ? 0xFFFFFFA0 : 0xFFFFFFFF);
+                        if (isBoolColumn(col)) {
+                            int toggleY = rowTop + (ROW_MAIN_H - 2 - BOOL_TOGGLE_H) / 2;
+                            drawBoolToggle(graphics, x, toggleY, parseBoolCell(cell));
+                        } else {
+                            String shown = cell;
+                            if (font.width(shown) > colW) {
+                                shown = font.plainSubstrByWidth(shown, Math.max(8, colW - font.width("…"))) + "…";
+                            }
+                            graphics.drawString(font, shown, x, mainY, selected ? 0xFFFFFFA0 : 0xFFFFFFFF);
+                        }
                     }
                     x += colW + 4;
                 }

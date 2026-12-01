@@ -3,6 +3,7 @@ package net.unfamily.anotherconfigmanager.config;
 import net.minecraft.client.gui.GuiGraphics;
 import net.unfamily.anotherconfigmanager.client.gui.AcmButton;
 import net.minecraft.client.gui.components.EditBox;
+import net.unfamily.anotherconfigmanager.client.gui.AcmEditBox;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.layouts.HeaderAndFooterLayout;
 import net.minecraft.client.gui.layouts.LinearLayout;
@@ -192,7 +193,7 @@ public class ColorEditScreen extends Screen {
     }
 
     private EditBox channelBox(String label, int initial) {
-        EditBox box = new EditBox(font, 0, 0, 40, 20, Component.literal(label));
+        EditBox box = new AcmEditBox(font, 0, 0, 40, 20, Component.literal(label));
         box.setMaxLength(3);
         box.setFilter(s -> s == null || s.isEmpty() || s.chars().allMatch(Character::isDigit));
         box.setValue(String.valueOf(initial));
