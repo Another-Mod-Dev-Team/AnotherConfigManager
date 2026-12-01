@@ -15,10 +15,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /**
  * When {@link AcmConfig#REPLACE_MODS_BUTTON} is enabled, the title/pause Mods button
  * opens the Library mod browser instead of NeoForge {@link ModListScreen}.
- *
- * <p>Primary redirect also runs on {@code ScreenEvent.Opening} (see
- * {@link net.unfamily.anotherconfigmanager.config.MezzConfigGuiBrowserBypass}); this mixin
- * remains as a belt-and-suspenders cancel if {@code ModListScreen} still reaches {@code init}.
  */
 @Mixin(value = ModListScreen.class, remap = false)
 public class ModListScreenMixin {
