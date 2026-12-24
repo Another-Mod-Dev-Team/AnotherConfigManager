@@ -11,3 +11,7 @@
 Standalone config browser and editor for NeoForge `ModConfigSpec` trees: sections, buffered Save/Undo, CSV tables for string lists, and declared color editors.
 
 Does not require Iskandert's Library or Utilities. Other mods (including Library/Utils) may declare a dependency on ACM.
+
+## License
+
+All code, documentation, and assets in this repository are licensed under the [MIT License](LICENSE.md).
