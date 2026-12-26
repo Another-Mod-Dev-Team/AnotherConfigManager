@@ -1,0 +1,10 @@
+{
+  "pack": {
+    "description": "Test server: op and creative for everyone who joins",
+    "min_format": [
+      101,
+      1
+    ],
+    "max_format": 101
+  }
+}
